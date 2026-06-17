@@ -1,0 +1,235 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  TEACHER
+  STUDENT
+  ADMIN
+}
+
+enum InstrumentType {
+  GUITAR
+  PIANO
+  VIOLIN
+  DRUMS
+  FLUTE
+  SAXOPHONE
+  TRUMPET
+  CLARINET
+  VOICE
+  OTHER
+}
+
+enum DifficultyLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum AssignmentStatus {
+  PENDING
+  SUBMITTED
+  GRADED
+  RESUBMIT
+}
+
+enum ForumCategory {
+  GENERAL
+  TIPS
+  REQUEST_SHEET
+  USED_INSTRUMENTS
+  PERFORMANCE
+  THEORY
+}
+
+model User {
+  id              Int      @id @default(autoincrement())
+  name            String
+  email           String   @unique
+  password        String
+  role            UserRole @default(STUDENT)
+  avatarUrl       String?
+  bio             String?
+  instrument      InstrumentType?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  coursesCreated  Course[]   @relation("TeacherCourses")
+  enrollments     Enrollment[]
+  progress        LessonProgress[]
+  assignments     Submission[] @relation("StudentSubmissions")
+  gradedAssignments Submission[] @relation("GradedByTeacher")
+  forumPosts      ForumPost[]
+  forumComments   ForumComment[]
+  uploadedSheets  SheetMusic[] @relation("SheetUploader")
+  sheetAnnotations SheetAnnotation[] @relation("AnnotationAuthor")
+}
+
+model Course {
+  id              Int      @id @default(autoincrement())
+  title           String
+  description     String
+  instrument      InstrumentType
+  difficulty      DifficultyLevel
+  thumbnailUrl    String?
+  price           Float    @default(0)
+  isPublished     Boolean  @default(false)
+  teacherId       Int
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  teacher         User     @relation("TeacherCourses", fields: [teacherId], references: [id])
+  lessons         Lesson[]
+  enrollments     Enrollment[]
+  assignments     Assignment[]
+}
+
+model Lesson {
+  id              Int      @id @default(autoincrement())
+  title           String
+  description     String
+  videoUrl        String?
+  audioUrl        String?
+  duration        Int      @default(0)
+  orderIndex      Int      @default(0)
+  courseId        Int
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  course          Course   @relation(fields: [courseId], references: [id])
+  progress        LessonProgress[]
+  sheetMusic      SheetMusic[]
+  assignments     Assignment[]
+}
+
+model Enrollment {
+  id              Int      @id @default(autoincrement())
+  studentId       Int
+  courseId        Int
+  enrolledAt      DateTime @default(now())
+  completed       Boolean  @default(false)
+  completedAt     DateTime?
+
+  student         User     @relation(fields: [studentId], references: [id])
+  course          Course   @relation(fields: [courseId], references: [id])
+
+  @@unique([studentId, courseId])
+}
+
+model LessonProgress {
+  id              Int      @id @default(autoincrement())
+  studentId       Int
+  lessonId        Int
+  watchedSeconds  Int      @default(0)
+  completed       Boolean  @default(false)
+  lastWatchedAt   DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  student         User     @relation(fields: [studentId], references: [id])
+  lesson          Lesson   @relation(fields: [lessonId], references: [id])
+
+  @@unique([studentId, lessonId])
+}
+
+model Assignment {
+  id              Int      @id @default(autoincrement())
+  title           String
+  description     String
+  dueDate         DateTime?
+  lessonId        Int
+  courseId        Int
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  lesson          Lesson   @relation(fields: [lessonId], references: [id])
+  course          Course   @relation(fields: [courseId], references: [id])
+  submissions     Submission[]
+}
+
+model Submission {
+  id              Int      @id @default(autoincrement())
+  assignmentId    Int
+  studentId       Int
+  fileUrl         String
+  fileName        String
+  fileType        String
+  comment         String?
+  status          AssignmentStatus @default(PENDING)
+  grade           Int?
+  feedback        String?
+  gradedById      Int?
+  submittedAt     DateTime @default(now())
+  gradedAt        DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  assignment      Assignment @relation(fields: [assignmentId], references: [id])
+  student         User     @relation("StudentSubmissions", fields: [studentId], references: [id])
+  gradedBy        User?    @relation("GradedByTeacher", fields: [gradedById], references: [id])
+}
+
+model SheetMusic {
+  id              Int      @id @default(autoincrement())
+  title           String
+  description     String?
+  pdfUrl          String
+  instrument      InstrumentType
+  difficulty      DifficultyLevel
+  pageCount       Int      @default(1)
+  lessonId        Int?
+  uploaderId      Int
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  lesson          Lesson?  @relation(fields: [lessonId], references: [id])
+  uploader        User     @relation("SheetUploader", fields: [uploaderId], references: [id])
+  annotations     SheetAnnotation[]
+}
+
+model SheetAnnotation {
+  id              Int      @id @default(autoincrement())
+  sheetMusicId    Int
+  userId          Int
+  pageNumber      Int
+  xPosition       Float
+  yPosition       Float
+  text            String
+  color           String   @default("#FF0000")
+  createdAt       DateTime @default(now())
+
+  sheetMusic      SheetMusic @relation(fields: [sheetMusicId], references: [id])
+  user            User     @relation("AnnotationAuthor", fields: [userId], references: [id])
+}
+
+model ForumPost {
+  id              Int      @id @default(autoincrement())
+  title           String
+  content         String
+  category        ForumCategory
+  authorId        Int
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  author          User     @relation(fields: [authorId], references: [id])
+  comments        ForumComment[]
+}
+
+model ForumComment {
+  id              Int      @id @default(autoincrement())
+  content         String
+  postId          Int
+  authorId        Int
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  post            ForumPost @relation(fields: [postId], references: [id])
+  author          User     @relation(fields: [authorId], references: [id])
+}
