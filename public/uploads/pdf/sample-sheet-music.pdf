@@ -1,32 +1,112 @@
-%PDF-1.4
+%PDF-1.6
+%‚„œ”
 1 0 obj
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<< /Type /Pages /Kids [3 0 R 7 0 R] /Count 2 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 58 >>
+<< /Length 632 >>
 stream
-BT /F1 24 Tf 72 720 Td (Sheet Music Sample) Tj ET
+BT
+/F2 28 Tf
+72 720 Td
+(Twinkle Twinkle Little Star) Tj
+0 -36 Td
+/F1 14 Tf
+(Guitar Solo - C Major) Tj
+0 -50 Td
+/F1 16 Tf
+(Notation:) Tj
+0 -28 Td
+/F1 13 Tf
+(Melody: 1 1 5 5 6 6 5 | 4 4 3 3 2 2 1) Tj
+0 -24 Td
+(Chords:  C C G G Am Am F F C) Tj
+0 -24 Td
+(Pattern: p-i-m-a fingerpicking) Tj
+0 -48 Td
+/F1 16 Tf
+(Practice Instructions:) Tj
+0 -28 Td
+/F1 12 Tf
+(1. Play each note with clear articulation) Tj
+0 -24 Td
+(2. Maintain steady rhythm using a metronome) Tj
+0 -24 Td
+(3. Start at 60 BPM, gradually increase to 108 BPM) Tj
+0 -24 Td
+(4. Practice right-hand fingerpicking pattern) Tj
+0 -24 Td
+(5. Focus on clean note transitions) Tj
+ET
 endstream
 endobj
 5 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 8 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 670 >>
+stream
+BT
+/F2 24 Tf
+72 720 Td
+(Practice Exercises) Tj
+0 -36 Td
+/F1 14 Tf
+(Technical Drills for This Piece) Tj
+0 -50 Td
+/F1 16 Tf
+(Notation:) Tj
+0 -28 Td
+/F1 13 Tf
+(C Major Scale - 2 Octaves) Tj
+0 -24 Td
+(Pattern: C D E F G A B C B A G F E D C) Tj
+0 -24 Td
+(Chord Progression: I-V-vi-IV) Tj
+0 -24 Td
+(Pattern:  C  G  Am  F (repeat)) Tj
+0 -48 Td
+/F1 16 Tf
+(Practice Tips:) Tj
+0 -28 Td
+/F1 12 Tf
+(1. Warm up with 5 minutes of scale practice) Tj
+0 -24 Td
+(2. Practice chord transitions slowly) Tj
+0 -24 Td
+(3. Use a metronome to build muscle memory) Tj
+0 -24 Td
+(4. Record yourself and review for improvement) Tj
+0 -24 Td
+(5. Aim for 15-20 minutes of focused practice daily) Tj
+ET
+endstream
+endobj
 xref
-0 6
+0 9
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000215 00000 n 
-0000000314 00000 n 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000263 00000 n 
+0000000945 00000 n 
+0000001015 00000 n 
+0000001086 00000 n 
+0000001222 00000 n 
 trailer
-<< /Size 6 /Root 1 0 R >>
+<< /Size 9 /Root 1 0 R >>
 startxref
-374
+1942
 %%EOF

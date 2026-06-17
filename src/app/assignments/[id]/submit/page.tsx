@@ -71,8 +71,20 @@ export default function SubmitAssignmentPage() {
   const handleFileUpload = (url: string) => {
     setFileUrl(url);
     const pathParts = url.split('/');
-    setFileName(pathParts[pathParts.length - 1] || 'submitted-file');
-    setFileType(url.includes('/video/') ? 'video/mp4' : url.includes('/audio/') ? 'audio/mpeg' : 'application/octet-stream');
+    const filename = pathParts[pathParts.length - 1] || 'submitted-file';
+    setFileName(filename);
+    const ext = filename.split('.').pop()?.toLowerCase() || '';
+    let detectedType = 'application/octet-stream';
+    if (url.includes('/video/')) {
+      detectedType = 'video/mp4';
+    } else if (url.includes('/audio/')) {
+      detectedType = 'audio/mpeg';
+    } else if (url.includes('/pdf/') || ext === 'pdf') {
+      detectedType = 'application/pdf';
+    } else if (url.includes('/image/') || ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp', 'tiff'].includes(ext)) {
+      detectedType = 'image/' + (ext === 'jpg' ? 'jpeg' : ext);
+    }
+    setFileType(detectedType);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -290,10 +302,10 @@ export default function SubmitAssignmentPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-3">
-                    上传文件 (音频/视频) <span className="text-red-500">*</span>
+                    上传文件 (音频/视频/PDF/图片) <span className="text-red-500">*</span>
                   </label>
                   <FileUpload
-                    accept="audio/*,video/*"
+                    accept="audio/*,video/*,application/pdf,image/*"
                     onUpload={handleFileUpload}
                     maxSize={500 * 1024 * 1024}
                   />
