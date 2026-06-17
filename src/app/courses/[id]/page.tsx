@@ -399,7 +399,7 @@ export default function CourseDetailPage() {
                                   className="h-full bg-indigo-500 rounded-full"
                                   style={{
                                     width: `${Math.min(
-                                      (progress.watchedSeconds / lesson.duration) * 100,
+                                      lesson.duration > 0 ? (progress.watchedSeconds / lesson.duration) * 100 : 0,
                                       100
                                     )}%`,
                                   }}

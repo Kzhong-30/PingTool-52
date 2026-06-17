@@ -484,7 +484,7 @@ export default function DashboardPage() {
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600 text-sm">课程完成率</span>
                   <span className="font-semibold text-gray-900">
-                    {stats?.totalCourses
+                    {stats?.totalCourses && stats.totalCourses > 0
                       ? Math.round((stats.completedCourses / stats.totalCourses) * 100)
                       : 0}
                     %
@@ -494,7 +494,7 @@ export default function DashboardPage() {
                   <div
                     className="h-full bg-emerald-500 rounded-full"
                     style={{
-                      width: `${stats?.totalCourses
+                      width: `${stats?.totalCourses && stats.totalCourses > 0
                         ? Math.round((stats.completedCourses / stats.totalCourses) * 100)
                         : 0}%`,
                     }}
@@ -504,7 +504,7 @@ export default function DashboardPage() {
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600 text-sm">课时完成率</span>
                   <span className="font-semibold text-gray-900">
-                    {stats?.totalLessons
+                    {stats?.totalLessons && stats.totalLessons > 0
                       ? Math.round((stats.completedLessons / stats.totalLessons) * 100)
                       : 0}
                     %
@@ -514,7 +514,7 @@ export default function DashboardPage() {
                   <div
                     className="h-full bg-indigo-500 rounded-full"
                     style={{
-                      width: `${stats?.totalLessons
+                      width: `${stats?.totalLessons && stats.totalLessons > 0
                         ? Math.round((stats.completedLessons / stats.totalLessons) * 100)
                         : 0}%`,
                     }}
